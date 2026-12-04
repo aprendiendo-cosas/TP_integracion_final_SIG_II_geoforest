@@ -1,14 +1,14 @@
 # Técnicas de agregación de variables ambientales basadas en la teoría de la decisión
 
 > + **_Tipo de material_**: <span style="display: inline-block; font-size: 12px; color: white; background-color: #029BF9; border-radius: 5px; padding: 5px; font-weight: bold;"> Teoría</span>  <span style="display: inline-block; font-size: 12px; color: white; background-color: #4caf50; border-radius: 5px; padding: 5px; font-weight: bold;"> Prácticas</span> 
-> + **_Versión_**: 2025-2026
+> + **_Versión_**: 2026-2027
 > + **_Asignatura_** : SIG II (Máster GEOFOREST). 
 > + **_Autor_**: Curro Bonet-García (fjbonet@uco.es)
-> + **_Duración_**: 4 horas.
+> + **_Duración_**: 1 hora de impartición aunque en el guión hay material para más tiempo.
 
+[TOC]
 
-
-## Objetivos
+## 1. Objetivos
 
 Esta actividad tiene los siguientes objetivos de aprendizaje:
 
@@ -18,11 +18,11 @@ Esta actividad tiene los siguientes objetivos de aprendizaje:
 
 
 
-## Hilo argumental
+## 2. Introducción
 
 Esta sesión se organiza en torno al siguiente hilo argumental:
 + Enumeración de los factores ecológicos y socioeconómicos que nos permiten responder a la pregunta inicialmente planteada en esta asignatura. Esta fase es clave porque en ella realizamos un proceso de abstracción o de modelización de la realidad: es necesario entender bien el problema de gestión o científico que queremos resolver para identificar adecuadamente las variables involucradas en el mismo. 
-+ Identificación del tipo de problema que estamos tratando de resolver y evaluació de la disponibilidad de datos (y de herramientas analíticas) para su abordaje. Algunas preguntas o problemas pueden ser resueltos con técnicas correlacionales (establecer relaciones entre variables dependientes e independientes), mientras que otras requieren una aproximación más mecanicista (simular los procesos socioecológicos implicados). En otras ocasiones no disponemos de tiempo o de datos para hacer nada de lo anterior. En esos casos debemos de recurrir a técnicas en las que el conocimiento experto tiene más importancia. De forma algo más detallada, disponemos de los siguientes grandes grupos de técnicas analíticas:
++ Identificación del tipo de problema que estamos tratando de resolver y evaluación de la disponibilidad de datos (y de herramientas analíticas) para su abordaje. Algunas preguntas o problemas pueden ser resueltos con técnicas correlacionales (establecer relaciones entre variables dependientes e independientes), mientras que otras requieren una aproximación más mecanicista (simular los procesos socioecológicos implicados). En otras ocasiones no disponemos de tiempo o de datos para hacer nada de lo anterior. En esos casos debemos de recurrir a técnicas en las que el conocimiento experto tiene más importancia. De forma algo más detallada, disponemos de los siguientes grandes grupos de técnicas analíticas:
   + Métodos estadísticos: se trata de encontrar una función matemática que explique correctamente cómo cambia la variable dependiente (regeneración de encina bajo el pinar) en función de las múltiples variables independientes. Esta aproximación es la tradicional.
   + Álgebra de mapas: Se trata de un conjunto de técnicas que permiten combinar mapas procedentes de formatos diversos para resolver un problema de ubicación en el espacio de una actividad dada (en nuestro caso ubicación de las zonas con más regeneración).
   + Métodos basados en procesos: Consisten en simular el funcionamiento íntimo de los procesos elementales implicados en la pregunta en cuestión. 
@@ -48,7 +48,7 @@ En las siguientes secciones se describen con más detalle los métodos anteriore
 
 
 
-## Técnicas de superposición y combinación de variables
+## 3. Técnicas de superposición y combinación de variables
 
 El siguiente esquema muestra de manera resumida las distintas fases que hemos de cumplir para aplicar estas técnicas que permiten la superposición de variables y que están muy relacionadas con la teoría de la decisión.
 
@@ -58,7 +58,7 @@ El siguiente esquema muestra de manera resumida las distintas fases que hemos de
 
 Aunque los tres primeros pasos de esta metodología ya han sido trabajados parcialmente en sesiones anteriores, dedicaremos un rato a generar de manera colaborativa un modelo conceptual relacionado con nuestro problema inicial. A continuación, describimos en la siguiente sección la transformación de las variables en criterios.
 
-### Construcción de un modelo conceptual
+### 3.1. Construcción de un modelo conceptual
 Iniciamos un proceso colaborativo para construir un mapa conceptual que nos ayude a entender mejor el problema que estamos abordando. Se trata de un proceso iterativo. Es decir, iniciamos el procedimiento y vamos repitiéndolo o mejorándolo añadiendo o modificando variables, conceptos e ideas. Damos los siguientes pasos:
 + En primer lugar enumeramos las variables que nos resultan interesantes y tratamos de justificarlas. 
 + En algunos casos estas variables no generan debate. Pero en otras ocasiones se establecen conversaciones relevantes porque hay dudas razonables sobre la idoneidad de alguna de las propuestas realizadas. En este sentido, debatimos sobre lo siguiente:
@@ -68,24 +68,10 @@ Iniciamos un proceso colaborativo para construir un mapa conceptual que nos ayud
 
 El proceso de creación de un modelo conceptual se extiende a las siguientes fases. Vamos incorporando a dicho modelo elementos que nos ayudan a describir la transformación de la variable en criterio y la integración de dichos criterios mediante pesos u operadores booleanos. 
 
-El siguiente esquema muestra las tres versiones del modelo conceptual que hemos generado en clase. También se puede descargar [aquí](https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2024-2025/presentacion/modelo_conceptual_SIG_II.drawio.zip) en formato visible por [diagrams](https://app.diagrams.net/). :
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Transformación de variable a criterio
+### 3.2 Transformación de variable a criterio
 
 A lo largo de la asignatura hemos trabajado en la generación de mapas que muestran la distribución espacial de algunas variables biofísicas relevantes para nuestro caso de estudio: severidad del incendio, diversidad (índice de Shannon), producción primaria, etc. Estas capas expresan la variable en cuestión usando unidades propias de la variable considerada (ej. árboles/hectárea). Además se pueden usar para multitud de situaciones diferentes. Es decir, un mapa de profundidad del suelo, por ejemplo, se puede usar para nuestro caso de estudio y para cualquier otro en el que el suelo sea relevante.
 
@@ -118,10 +104,10 @@ Para aplicar la función resultante en cada variable a la capa correspondiente, 
   (1/(6.4734792709351-0.008539155125618))*"shannon@1" - (0.008539155125618/(6.4734792709351-0.008539155125618))
 ```
 
-### Métodos de integración de variables.
+### 3.3 Métodos de integración de variables.
 Estudiaremos los tres siguientes métodos
 
-#### Evaluación multicriterio
+#### 3.3.1 Evaluación multicriterio
 
 El análisis multicriterio es una técnica muy sencilla que permite conciliar en un mismo mapa criterios diferentes. Es una forma de espacializar criterios decisionales basados en conocimiento experto. Es decir, gracias a esta técnica podemos obtener mapas que recojan los criterios de un centro decisor concreto con relación a un aspecto determinado.  En nuestro ejemplo tenemos varios criterios y se trata de unificarlos en un único mapa que asigne un valor de aptitud global a cada punto afectado por el incendio. Por ejemplo:
 + Criterio de intensidad del incendio: a más intensidad más aptitud.
@@ -147,7 +133,7 @@ Uno de los problemas del análisis multicriterio es que ocurre una compensación
 
 Si le damos distintos pesos a esas variables y con eso "puntuamos" la idoneidad de una lista de personas para entrar en nuestro equipo, puede darse la situación de que una persona tenga alta puntuación final aún teniendo los tobillos débiles. Eso implica tomar una decisión equivocada puesto que estaríamos incluyendo en el equipo a una persona que no rendiría bien. Esta situación denota que hay criterios que no solo tienen más peso que otros, sino que además deben satisfacerse **necesariamente** para tomar una decisión acertada. Y esto nos lleva a la segunda técnica de análisis de la decisión:
 
-#### Operadores lógicos
+#### 3.3.2 Operadores lógicos
 
 En esta segunda técnica no se asignan pesos a los criterios que combinamos sino que se establecen condiciones que deben cumplir los lugares de nuestra zona de estudio para ser idoneos según el objetivo del proceso decisiona en cuestión. Volviendo al ejemplo del jugador de baloncesto ideal, diríamos algo así: debe de tener los tobillos fuertes **y** **o bien** ser fuerte **o bien** ser alto. De alguna forma estamos diciendo que hay una condición **necesaria** para ser buen jugador, pero no suficiente. Necesita tener los tobillos resistentes y luego una de las otras dos condiciones. Esta forma de combinar criterios decisionales recibe el nombre de integración mediante operadores booleanos porque implican el uso de las conjunciones **o** e **y**. 
 
@@ -173,7 +159,7 @@ Los operadores anteriores son un poco "rígidos" dado que solo seleccionan los v
 
 
 
-#### Reclasificación de los resultados obtenidos
+#### 3.3.3 Reclasificación de los resultados obtenidos
 
 Tras aplicar cualquiera de las técnicas anteriores obtendremos un mapa con valores de aptitud que van de 0 a 1. Este mapa puede ser muy útil para comprender mejor el proceso socioecológico en el que estamos trabajando. Pero normalmente cuando se toman decisiones es necesario seleccionar una serie de zonas concretas en las que se va a realizar una actuación determinada. Por eso es útil simplificar el mapa resultante para elegir solo los lugares (=píxeles) que resulten más idoneos para nuestro objetivo. El resto los descartaremos porque no reunen los requisitos que hemos impuesto. Para hacer esta selección aplicaremos una operación muy común en análisis raster: [reclasificación](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#qgisreclassifybytable). Consiste en reducir la diversidad de valores de un raster asigando nuevos en función de un rango. Por ejemplo, asignaremos el valor de 1 a todos los píxeles que tengan una aptitud igual o mayor de 0.8. Para hacer esto, construimos una tabla de reclasificación.
 
@@ -190,25 +176,7 @@ Para reclasificar una capa rastser en QGIS, buscamos el algoritmo "reclassify by
 
 
 
-#### Técnicas de agrupación de variables
-
-Este conjunto de técnicas consiste en una serie de algoritmos que permiten clasificar una serie de variables y crear grupos de elementos que tienen características parecidas. El término "clasificación" es el más comunmente utilizado en estos casos. 
-
-Se trata de crear grupos de elementos que tienen características parecidas en virtud de una serie de variables. En nuestro caso, la idea es seleccionar lugares (píxeles o polígonos) que son parecidos desde el punto de vista de las variables ambientales estudiadas. Las técnicas de clasificación hacen estos grupos teniendo en cuenta las similitudes entre los elementos a agrupar. Para ello es necesario definir un umbral de similitud. Es decir, se trata de agrupar elementos en función de cómo de similares son entre sí con respecto a una serie de variables.
-
-En nuestro caso la agrupación de las variables tiene consecuencias espaciales porque cada uno de los puntos del territorio (píxeles o polígonos) están espacialmente referenciados. Por tanto, el resultado de la agrupación será un mapa.
-
-El siguiente esquema muestra gráficamente la filosofía de esta técnica. No obstante, hay mucha información disponible en internet. Basta con buscar *K-means* (que es una de las técnicas más comunes) o clasificación supervisada.
-
-![tipos](https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2024-2025/imagenes/clustering.png)
-
-A la izquierda se representan dos variables espacializadas (abajo) y el valor de una serie de puntos (numerados del 1 al 10) en función de las dos variables (gráfica superior izquierda). La clasificación consiste en construir grupos de puntos que tienen unas caracteríticas parecidas desde el punto de vista de las dos variables consideradas. Esta clasificación implica establecer similitudes entre los puntos (gráfica de arriba a la derecha). Además, esa clasificación se traduce en un mapa que muestra la distribución de las zonas homogéneas. Para cada conjunto de puntos se pueden definir un número ilimitado de agrupaciones diferentes. Las técnicas utilizadas para hacer la agrupación permiten seleccionar la más adecuada usando criterios estadísticos.
-
-Para hacer clasificaciones como las descritas anteriormente se pueden usar muchas herramientas diferentes. Es posible hacerlas en QGIS y también en R, donde hay multitud de paquetes específicamente diseñados para ello. A la hora de elegir una herramienta para hacer este procedimiento, es importante que utilice de manera explícita la componente espacial. Es decir, que la herramienta pueda hacer un agrupamiento geográfico. O dicho de otra forma, que proyecte el agrupamiento al territorio. Y aquí lo dejamos. Si queréis experimentar con estas herramientas, tenéis muchas a vuestro alcance. Para encontrarlas basta con usar las palabras clave *clustering* o *k-means*.
-
-
-
-## Ejemplo sencillo
+## 4. Ejemplo sencillo
 
 Partimos de una pregunta que no se puede resolver fácilmente con técnicas más "duras" (correlacional o modelización)
 
@@ -230,7 +198,7 @@ En la sesión anterior se identificaron una serie de variables potencialmente ú
 
 Ahora debemos de transformar las variables en criterios:
 
-#### Mapa de diversidad -> Aptitud con relación a la biodiversidad.
+#### 4.1 Mapa de diversidad -> Aptitud con relación a la biodiversidad.
 Asumiremos una relación directa entre variable y aptitud. Es decir, a más diversidad mejor para nuestros objetivos (identificar sitios potencialmente protegibles). Sabemos que los valores máximos y mínimos del mapa de diversidad son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)
 
 + Mínimo: 0.008539155125618
@@ -242,7 +210,7 @@ Asumiremos una relación directa entre variable y aptitud. Es decir, a más dive
 ```
 Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse *apt_shannon.tif*. Si no consigues hacerlo, [aquí](https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/refs/heads/2024-2025/geoinfo/apt_shannon.tif) puedes descargarlo. 
 
-#### Distancia a zonas urbanas -> Aptitud con relación a la distancia a zonas urbanas.
+#### 4.2 Distancia a zonas urbanas -> Aptitud con relación a la distancia a zonas urbanas.
 Asumiremos una relación directa entre variable y aptitud. Es decir, a más distancia mejor para nuestros objetivos (identificar sitios potencialmente protegibles). Justificamos esta afirmación diciendo que las zonas urbanas generan impactos importantes en los espacios protegidos y por tanto es mejor que estén lejos de ellas. Sabemos que los valores máximos y mínimos del mapa de distancias a zonas urbanas son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)
 
 + Mínimo: 0
@@ -254,7 +222,7 @@ Asumiremos una relación directa entre variable y aptitud. Es decir, a más dist
 ```
 Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse *apt_dist_zona_urbana.tif*. Si no consigues hacerlo, [aquí](https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2024-2025/geoinfo/apt_dist_zona_urbana.tif) puedes descargarlo. 
 
-#### Distancia a la red viaria -> Aptitud con relación a la distancia a la red viaria.
+#### 4.3 Distancia a la red viaria -> Aptitud con relación a la distancia a la red viaria.
 Asumiremos una relación inversa entre variable y aptitud. Es decir, a más distancia peor para nuestros objetivos (identificar sitios potencialmente protegibles). Justificamos esta afirmación diciendo que los espacios protegidos necesitan gestión y que para ello es importante que estén cerca de carreteras y caminos. Esto es muy cuestionable en realidad, pero lo hacemos así por fines docentes. Sabemos que los valores máximos y mínimos del mapa de distancias a carreteras son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)
 
 + Mínimo: 0
@@ -268,7 +236,7 @@ Para aplicar esta función lineal basta con poner el código anterior en la calc
 
 
 
-#### Aumento previsto de temperatura -> Aptitud con relación al impacto del cambio climático
+#### 4.4 Aumento previsto de temperatura -> Aptitud con relación al impacto del cambio climático
 
 Asumiremos una relación inversa entre variable y aptitud. Es decir, a más aumento de temperatura respecto a la media de la serie histórica, menos aptitud para nuestro objetivo. Justificamos esta decisión porque nos interesa que los espacios protegidos estén en lugares poco afectados por el cambio climático.  Sabemos que los valores máximos y mínimos del mapa de distancias a carreteras son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)
 
@@ -284,7 +252,7 @@ Para aplicar esta función lineal basta con poner el código anterior en la calc
 
 Una vez que tenemos todos los criterios espacializados, podemos aplicar dos métodos para integrar las variables: evaluación multicriterio y operadores booleanos:
 
-### Evaluación multicriterio
+### 4.5 Evaluación multicriterio
 El proceso de integración se hace fácilmente con la calculadora de mapas de QGIS u operando con las capas raster en el caso de que trabajemos con R o con Python. El resultado final es la suma del producto de cada criterio (capa _apt_) por su peso. El valor relativo de cada peso nos da una idea del escenario decisional en el que nos encontramos. Por ejemplo, la siguiente combinación de pesos da mucha importancia a la diversidad y al escenario de cambio climático. Llamaremos al resultado de esta operación [*escenario_1.tif*](https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2024-2025/geoinfo/escenario_1.tif)
 
 ```python  
@@ -305,7 +273,7 @@ Uno de los problemas del análisis multicriterio es que ocurre una compensación
 
 Si le damos distintos pesos a esas variables y con eso "puntuamos" la idoneidad de una lista de personas para entrar en nuestro equipo, puede darse la situación de que una persona tenga alta puntuación final aún teniendo los tobillos débiles. Eso implica tomar una decisión equivocada puesto que estaríamos incluyendo en el equipo a una persona que no rendiría bien. Esta situación denota que hay criterios que no solo tienen más peso que otros, sino que además deben satisfacerse **necesariamente** para tomar una decisión acertada. Y esto nos lleva a la segunda técnica de análisis de la decisión:
 
-### Operadores lógicos (o booleanos)
+### 4.6 Operadores lógicos (o booleanos)
 Para aplicar estos operadores a nuestras capas, usamos la calculadora de mapas de QGIS en tres pasos anidados:
 
 Primero combinamos con el operador **o** la aptitud con relación a la diversidad y la vulnerabilidad al cambio climático:
@@ -334,7 +302,7 @@ Al resultado le llamamos *[escenario_3.tif](https://github.com/aprendiendo-cosas
 
 
 
-## Lecturas complementarias
+## 5. Lecturas complementarias
 
 Además de lo visto anteriormente, os paso la siguiente información que puede resultar de utilidad:
 
