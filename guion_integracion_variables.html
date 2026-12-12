@@ -1,0 +1,704 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+.md-url, a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-codemirror">.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right-width: 1px; border-right-style: solid; border-right-color: rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; outline: 0px; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: auto hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 10px; z-index: 3; overflow-y: hidden; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: medium !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right-width: 30px; border-right-style: solid; border-right-color: transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: auto; }
+.CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+span.cm-underlined { text-decoration: underline; }
+span.cm-strikethrough { text-decoration: line-through; }
+.cm-tw-syntaxerror { color: rgb(255, 255, 255); background-color: rgb(153, 0, 0); }
+.cm-tw-deleted { text-decoration: line-through; }
+.cm-tw-header5 { font-weight: 700; }
+.cm-tw-listitem:first-child { padding-left: 10px; }
+.cm-tw-box { border-style: solid; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-color: inherit; border-top-width: 0px !important; }
+.cm-tw-underline { text-decoration: underline; }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+</style>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&amp;subset=latin,latin-ext' type='text/css' />
+<style type='text/css'  id="style-theme_css">:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.mac-os #write{
+    caret-color: AccentColor;
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
+
+<title>integracion_variables</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='técnicas-de-agregación-de-variables-ambientales-basadas-en-la-teoría-de-la-decisión'><span>Técnicas de agregación de variables ambientales basadas en la teoría de la decisión</span></h1><blockquote><ul><li><p><strong><em><span>Tipo de material</span></em></strong><span>: </span><span style="display: inline-block; font-size: 12px; color: white; background-color: #029BF9; border-radius: 5px; padding: 5px; font-weight: bold;"><span> Teoría</span></span><span>  </span><span style="display: inline-block; font-size: 12px; color: white; background-color: #4caf50; border-radius: 5px; padding: 5px; font-weight: bold;"><span> Prácticas</span></span><span> </span></p></li><li><p><strong><em><span>Versión</span></em></strong><span>: 2026-2027</span></p></li><li><p><strong><em><span>Asignatura</span></em></strong><span> : SIG II (Máster GEOFOREST). </span></p></li><li><p><strong><em><span>Autor</span></em></strong><span>: Curro Bonet-García (fjbonet@uco.es)</span></p></li><li><p><strong><em><span>Duración</span></em></strong><span>: 1 hora de impartición aunque en el guión hay material para más tiempo.</span></p></li></ul></blockquote><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/portada.jpeg" alt="portada"></p><div class='md-toc' mdtype='toc'><p class="md-toc-content" role="list"><span role="listitem" class="md-toc-item md-toc-h1" data-ref="n0"><a class="md-toc-inner" href="#técnicas-de-agregación-de-variables-ambientales-basadas-en-la-teoría-de-la-decisión">Técnicas de agregación de variables ambientales basadas en la teoría de la decisión</a></span><span role="listitem" class="md-toc-item md-toc-h2" data-ref="n16"><a class="md-toc-inner" href="#1-objetivos">1. Objetivos</a></span><span role="listitem" class="md-toc-item md-toc-h2" data-ref="n26"><a class="md-toc-inner" href="#2-introducción">2. Introducción</a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n27"><a class="md-toc-inner" href="#21-hilo-argumental">2.1 Hilo argumental. </a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n42"><a class="md-toc-inner" href="#22-una-pregunta-de-gestión-no-una-hipótesis-científica">2.2 Una pregunta de gestión, no una hipótesis científica</a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n57"><a class="md-toc-inner" href="#23-tres-formas-de-obtener-la-función-que-predice-la-regeneración">2.3 Tres formas de obtener la función que predice la regeneración</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n62"><a class="md-toc-inner" href="#231-modelos-empíricos-correlacionales">2.3.1 Modelos empíricos correlacionales</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n66"><a class="md-toc-inner" href="#232-conocimiento-experto">2.3.2 Conocimiento experto</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n69"><a class="md-toc-inner" href="#233-modelos-basados-en-procesos">2.3.3 Modelos basados en procesos</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n72"><a class="md-toc-inner" href="#234-nuestra-opción-técnicas-de-superposición-y-de-agrupación">2.3.4 Nuestra opción: técnicas de superposición y de agrupación</a></span><span role="listitem" class="md-toc-item md-toc-h2" data-ref="n76"><a class="md-toc-inner" href="#3-técnicas-de-superposición-y-combinación-de-variables">3. Técnicas de superposición y combinación de variables</a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n81"><a class="md-toc-inner" href="#31-construcción-de-un-modelo-conceptual">3.1. Construcción de un modelo conceptual</a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n87"><a class="md-toc-inner" href="#32-transformación-de-variable-a-criterio">3.2 Transformación de variable a criterio</a></span><span role="listitem" class="md-toc-item md-toc-h3" data-ref="n115"><a class="md-toc-inner" href="#33-métodos-de-integración-de-variables">3.3 Métodos de integración de variables.</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n116"><a class="md-toc-inner" href="#331-evaluación-multicriterio">3.3.1 Evaluación multicriterio</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n139"><a class="md-toc-inner" href="#332-operadores-lógicos">3.3.2 Operadores lógicos</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n163"><a class="md-toc-inner" href="#333-una-red-de-criterios">3.3.3 Una red de criterios</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n167"><a class="md-toc-inner" href="#334-reclasificación-de-los-resultados-obtenidos">3.3.4 Reclasificación de los resultados obtenidos</a></span><span role="listitem" class="md-toc-item md-toc-h2" data-ref="n193"><a class="md-toc-inner" href="#4-ejemplo-sencillo">4. Ejemplo sencillo</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n215"><a class="md-toc-inner" href="#41-mapa-de-diversidad-->-aptitud-con-relación-a-la-biodiversidad">4.1 Mapa de diversidad -&gt; Aptitud con relación a la biodiversidad.</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n226"><a class="md-toc-inner" href="#42-distancia-a-zonas-urbanas-->-aptitud-con-relación-a-la-distancia-a-zonas-urbanas">4.2 Distancia a zonas urbanas -&gt; Aptitud con relación a la distancia a zonas urbanas.</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n237"><a class="md-toc-inner" href="#43-distancia-a-la-red-viaria-->-aptitud-con-relación-a-la-distancia-a-la-red-viaria">4.3 Distancia a la red viaria -&gt; Aptitud con relación a la distancia a la red viaria.</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n249"><a class="md-toc-inner" href="#44-aumento-previsto-de-temperatura-->-aptitud-con-relación-al-impacto-del-cambio-climático">4.4 Aumento previsto de temperatura -&gt; Aptitud con relación al impacto del cambio climático</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n261"><a class="md-toc-inner" href="#45-evaluación-multicriterio">4.5 Evaluación multicriterio</a></span><span role="listitem" class="md-toc-item md-toc-h4" data-ref="n275"><a class="md-toc-inner" href="#46-operadores-lógicos-o-booleanos">4.6 Operadores lógicos (o booleanos)</a></span><span role="listitem" class="md-toc-item md-toc-h2" data-ref="n291"><a class="md-toc-inner" href="#5-lecturas-complementarias">5. Lecturas complementarias</a></span></p></div><h2 id='1-objetivos'><span>1. Objetivos</span></h2><p><span>Esta actividad tiene los siguientes objetivos de aprendizaje:</span></p><ul><li><p><span>Entender que hay otras técnicas diferentes a la estadística correlacional para entender (y modelar) la naturaleza. </span></p></li><li><p><span>Aprender que estas otras técnicas (evaluación multicriterio, integración booleana de variables, etc.) tienen, como todo, ventajas e inconvenientes.</span></p></li><li><p><span>Aprender técnicas de integración de datos relacionados con la asistencia a la toma de decisiones. </span></p></li></ul><p>&nbsp;</p><h2 id='2-introducción'><span>2. Introducción</span></h2><h3 id='21-hilo-argumental'><span>2.1 Hilo argumental. </span></h3><p><span>Esta sesión se organiza en torno al siguiente hilo argumental:</span></p><ul><li><p><span>Enumeración de los factores ecológicos y socioeconómicos que nos permiten responder a la pregunta inicialmente planteada en esta asignatura. Esta fase es clave porque en ella realizamos un proceso de abstracción o de modelización de la realidad: es necesario entender bien el problema de gestión o científico que queremos resolver para identificar adecuadamente las variables involucradas en el mismo. </span></p></li><li><p><span>Identificación del tipo de problema que estamos tratando de resolver y evaluación de la disponibilidad de datos (y de herramientas analíticas) para su abordaje. Algunas preguntas o problemas pueden ser resueltos con técnicas correlacionales (establecer relaciones entre variables dependientes e independientes), mientras que otras requieren una aproximación más mecanicista (simular los procesos socioecológicos implicados). En otras ocasiones no disponemos de tiempo o de datos para hacer nada de lo anterior. En esos casos debemos de recurrir a técnicas en las que el conocimiento experto tiene más importancia. De forma algo más detallada, disponemos de los siguientes grandes grupos de técnicas analíticas:</span></p><ul><li><p><span>Métodos estadísticos: se trata de encontrar una función matemática que explique correctamente cómo cambia la variable dependiente (regeneración de encina bajo el pinar) en función de las múltiples variables independientes. Esta aproximación es la tradicional.</span></p></li><li><p><span>Álgebra de mapas: Se trata de un conjunto de técnicas que permiten combinar mapas procedentes de formatos diversos para resolver un problema de ubicación en el espacio de una actividad dada (en nuestro caso ubicación de las zonas con más regeneración).</span></p></li><li><p><span>Métodos basados en procesos: Consisten en simular el funcionamiento íntimo de los procesos elementales implicados en la pregunta en cuestión. </span></p></li></ul></li></ul><p>&nbsp;</p><h3 id='22-una-pregunta-de-gestión-no-una-hipótesis-científica'><span>2.2 Una pregunta de gestión, no una hipótesis científica</span></h3><p><span>El problema que guía el trabajo de la asignatura es la restauración de una zona quemada. La pregunta concreta es la siguiente: ¿cómo zonificamos el área afectada por un incendio para promover la regeneración de la vegetación? El objetivo último no es obtener un mapa concreto, sino aprender a elaborar un flujo de trabajo que responda a esa pregunta.</span></p><p><span>Conviene subrayar que no se trata de una pregunta científica en sentido estricto. No pretendemos crear conocimiento nuevo, sino desarrollar una herramienta que ayude a tomar decisiones sobre la gestión del territorio. Es decir, queremos un mapa que indique qué hacer en cada lugar. Esto es muy distinto a contrastar una hipótesis. Una hipótesis científica sería, por ejemplo, que los pinsapos que crecen sobre cierto tipo de suelo resisten mejor la sequía que los demás. Para comprobarla diseñaríamos un muestreo, tomaríamos datos y aplicaríamos un test estadístico que la confirmaría o la refutaría. En nuestro caso partimos de un problema (una zona quemada sobre la que hay que decidir) y agregamos en un producto, un mapa, toda la información disponible para apoyar esa decisión.</span></p><p><span>Lo que construimos, por tanto, es un </span><strong><span>modelo</span></strong><span>. Los modelos son, en el fondo, construcciones nuestras: historias que nos contamos sobre cómo funciona un sistema. Lo importante es que esa historia esté escrita y documentada. Para que una decisión no sea arbitraria hay que tener criterio, y ese criterio debe estar basado en el conocimiento y quedar por escrito. Por eso el resultado final del mapa importa menos que el proceso. Valorar si el mapa tiene sentido exigiría ir al territorio y contrastarlo, algo que aquí no haremos. Lo que sí interesa es la capacidad de formular qué se quiere hacer, identificar las variables importantes para responder a esa pregunta y justificar su uso.</span></p><p><span>Esa justificación se aplica también a las variables trabajadas en la asignatura: la diversidad, las derivadas de la teledetección y las presentadas en las primeras sesiones. Es legítimo no usar alguna de ellas, siempre que se explique por qué. La explicación no tiene que ser «correcta», pero sí plausible. No se trata de una opinión o de una preferencia personal, sino de un argumento. Por ejemplo, una variable puede descartarse porque hay pocos datos y no es interpolable. O, al contrario, puede incorporarse de otra forma porque se sabe, por conocimiento del territorio, cómo cambia en el espacio.</span></p><p><span>Un caso ilustrativo es el de la diversidad. Los datos de biodiversidad de GBIF se tomaron, con seguridad, antes del incendio. ¿Qué aporta entonces conocer la diversidad previa a la perturbación para decidir dónde restaurar? Esta es precisamente el tipo de pregunta que el flujo de trabajo debe plantearse y responder de forma explícita.</span></p><p><span>Para plasmar el razonamiento anterior necesitamos un flujo de trabajo. Un </span><strong><span>flujo de trabajo</span></strong><span> es un esquema que identifica los pasos que damos para abordar un problema concreto. Puede tener distintos grados de detalle. El esquema de procesamiento en R visto en sesiones anteriores es un flujo de trabajo muy detallado, hasta el punto de ser ejecutable. Lo razonable es empezar por un flujo más general y llegar a ese nivel de detalle al final. De hecho, el flujo de trabajo tendrá varias versiones, y la primera será casi con seguridad incompleta.</span></p><p><span>La forma más sencilla de empezar es pensar en variables. Las observaciones que surgen al recorrer o analizar la zona quemada deben traducirse en variables. Por ejemplo, en una de las zonas analizadas en la asignatura quedó una isla de vegetación sin quemar, que no tiene sentido restaurar. Sin embargo, esa isla plantea una pregunta útil: ¿dónde funcionará mejor la restauración, lejos o cerca de ella? ¿A qué lugares llegarán más semillas? De ahí se deriva una variable interesante: la </span><strong><span>distancia a mancha donadora de semillas</span></strong><span>.</span></p><p><span>Esa variable admite dos lecturas. Puede tener más sentido intervenir en un lugar degradado lejos de una mancha donadora, porque allí no llegarán semillas por sí solas. O puede tenerlo intervenir cerca, porque allí la regeneración tendrá más apoyo. Esta ambigüedad anticipa una distinción que sistematizaremos más adelante, la que existe entre </span><strong><span>variable</span></strong><span> y </span><strong><span>criterio</span></strong><span>. La variable no es cuestionable: un lugar está lejos o cerca de la mancha. El criterio, es decir, si preferimos lejos o cerca, sí depende de nuestras decisiones.</span></p><p><span>Son muchas las variables que pueden surgir de este modo. Una, importante, es la severidad del incendio: ¿dónde tiene más sentido intervenir, donde la severidad fue alta o donde fue baja? ¿Y con qué tipo de intervención? Otra procede de los tratamientos de emergencia. Tras los incendios forestales es frecuente instalar fajinas, barreras que se colocan muy poco después del fuego para evitar que las lluvias posteriores arrastren el suelo. ¿Tiene más sentido plantar uno o dos años después en los lugares con fajinas o en los que no las tienen? La distancia a las fajinas sería, por tanto, otra variable. La distancia a carreteras sería otra más. Ninguna de ellas debe incluirse por obligación. La diversidad, por ejemplo, no es imprescindible: si se excluye con una justificación razonable, la decisión es válida.</span></p><p><span>El trabajo de la asignatura combina tres tareas. La primera es construir el flujo de trabajo. La segunda es elaborar un mapa de diversidad de Sierra Bermeja (o de la zona elegida). Este mapa no tiene por qué formar parte del flujo; su propósito es practicar la transferencia de lo aprendido a otro ámbito y hacer un análisis mínimo de la calidad de los datos de GBIF. La tercera es segmentar el territorio con todas las variables que se consideren adecuadas. A esta última tarea se dedica el resto del capítulo.</span></p><blockquote><p><strong><span>Pregunta del aula.</span></strong><span> ¿Puede desarrollarse el trabajo completamente en R o hay que integrarlo con QGIS?</span></p><p><strong><span>Respuesta.</span></strong><span> Puede hacerse con la herramienta que se prefiera: R, Python, QGIS o una combinación de ellas. La asignatura es agnóstica respecto a la herramienta. Una opción habitual es procesar los datos con R y componer el mapa final con QGIS, pero hacerlo todo en R es igualmente válido.</span></p></blockquote><p>&nbsp;</p><h3 id='23-tres-formas-de-obtener-la-función-que-predice-la-regeneración'><span>2.3 Tres formas de obtener la función que predice la regeneración</span></h3><p><span>Ante la pregunta de cómo zonificar el área quemada, cualquier persona con formación científica identifica de inmediato dos conjuntos de variables. Por un lado, una </span><strong><span>variable respuesta</span></strong><span>: la regeneración de la vegetación, que es lo que queremos favorecer. Por otro, una serie de </span><strong><span>variables ambientales</span></strong><span> que condicionan esa regeneración. La siguiente pregunta es cómo obtener la función F que las relaciona. Es decir, la función matemática que indica qué combinación de variables ambientales produce más o menos regeneración. Algunas relaciones son obvias: a más precipitación (siempre que no sea torrencial), más regeneración. Pero hay muchas más, y para abordarlas existen dos grandes familias de modelos, los empíricos y los basados en procesos. Dentro de los primeros cabe distinguir, además, el conocimiento experto.</span></p><p>&nbsp;</p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/tipos_metodos.png" alt="tipos"></p><p>&nbsp;</p><h4 id='231-modelos-empíricos-correlacionales'><span>2.3.1 Modelos empíricos correlacionales</span></h4><p><span>Los </span><strong><span>modelos empíricos</span></strong><span> se basan en buscar correlaciones entre variables. La mayor parte de la investigación ecológica aplicada se apoya en modelos empíricos de tipo correlacional. ¿Cómo sabemos que las plantas crecen más donde llueve más? Porque alguien lo ha medido, bien en el laboratorio, bien muestreando lugares con distinta precipitación. Hay, por tanto, un proceso de experimentación. El modelo resultante es correlacional y tiene soporte estadístico: podemos saber con qué solidez están unidas las variables estudiadas. Si la variable estudiada es la cantidad de agua en el suelo, su relación con la variable dependiente (el crecimiento) será robusta, porque ambas están muy relacionadas.</span></p><p><span>Estos modelos se vuelven difíciles de aplicar cuando las variables relevantes, a menudo socioecológicas e históricas, no se conocen o no se han medido. No es que las matemáticas fallen. Lo que ocurre es que, cuando intervienen los humanos, aparecen más casos particulares, más variables discretas y más dependencias entre variables. Un ejemplo sencillo lo ilustra. En el bosque mediterráneo llevamos unos 10.000 años arando, quemando y cortando madera. Esa historia pesa enormemente en lo que ocurre hoy. Pensemos en los pinares de repoblación, una herramienta muy usada en el Mediterráneo durante el siglo XX para restaurar el territorio y frenar la pérdida de suelo. Hoy cubren miles de hectáreas, y una opción de gestión es transformarlos en encinares mediante cortas. ¿Dónde cortar pinos? Un modelo correlacional diría que donde más llueve, porque allí es más probable que, al abrir el pinar, crezcan encinas. Sin embargo, se ha comprobado que es más probable que aparezcan encinas allí donde había encinar hace 70 años.</span></p><p><span>Este legado complica mucho el modelo. Si no se tiene en cuenta, se pierde una parte importante de la varianza explicada de la variable respuesta: vemos que las plantas crecen más o menos, pero no incluimos la variable que explica ese crecimiento. De nuevo, la estadística no falla. El modelo correlacional funciona bien cuando controla las variables explicativas; si no sabemos cuáles son, trabajamos a ciegas. Por eso se dice que los modelos estadísticos son robustos cuando explican una parte importante de la varianza, es decir, cuando los cambios en la variable dependiente se explican por los cambios en las independientes. Un modelo que explica solo el 10 % de la varianza tiene poca capacidad predictiva, porque la mayor parte de la variación se debe a factores no incluidos en el modelo. El problema es que este tipo de modelos es el que mejor sabemos manejar en el ámbito académico, y por eso tendemos a usar solo ellos.</span></p><h4 id='232-conocimiento-experto'><span>2.3.2 Conocimiento experto</span></h4><p><span>Existe una derivada de los modelos empíricos: el </span><strong><span>conocimiento experto</span></strong><span>. Un experto aplica en su cabeza un modelo empírico sin hacer las matemáticas. Una persona que lleva cincuenta años viendo cómo se regenera un bosque tras un incendio sabe dónde crecerá la vegetación, aunque no sepa explicar por qué. Tiene, por así decirlo, un sistema experto en la cabeza. Algo parecido ocurre con el conocimiento de agricultores y ganaderos, que saben cuándo lloverá o nevará por la dirección de las nubes o el color del cielo, o con la persona que anticipa la lluvia porque le duele la cadera. Todos son conocimientos empíricos adquiridos durante décadas de observación, y a menudo transmitidos de generación en generación, sin conocer la mecánica interna del proceso.</span></p><p><span>El mecanismo subyacente es el mismo que el del modelo estadístico: correlacionar variables. En un caso disponemos de unas matemáticas muy robustas; en el otro, del conocimiento acumulado por una persona. En ninguno de los dos sabemos nada del proceso. Esto no resta importancia a estos modelos: buena parte de lo que sabemos sobre el funcionamiento del mundo se debe a ellos. Pero, como se ha dicho, fallan o son difícilmente generalizables cuando intervienen los humanos. Y en la restauración de zonas quemadas en el Mediterráneo, los factores humanos tienen un peso determinante. Para empezar, los incendios los provocan personas, por razones muy diversas: desde un excursionista perdido que enciende un fuego para ser localizado hasta una colilla arrojada o una venganza.</span></p><h4 id='233-modelos-basados-en-procesos'><span>2.3.3 Modelos basados en procesos</span></h4><p><span>Para abordar ese nivel de complejidad existe otro tipo de modelos, los </span><strong><span>modelos basados en procesos</span></strong><span>. En ellos tratamos de modelar el proceso íntimo que ocurre en el sistema, es decir, las razones físicas por las que se comporta como lo hace. El sistema se describe de forma mecanicista. No nos preocupan las relaciones entre variables, sino el mecanismo real. Por ejemplo, podemos estimar cuánto llueve en cada lugar no porque las nubes tengan cierto color, sino porque una ecuación matemática simula el proceso físico por el que, a partir de cierta humedad atmosférica, el vapor de agua precipita.</span></p><p><span>Estos modelos funcionan muy bien en cuestiones abióticas cuya física es sencilla. Los procesos hidrológicos se conocen bien desde el punto de vista físico: básicamente, agua que se evapora o que precipita. Su complejidad está en la resolución numérica de las ecuaciones y en su parametrización y aplicación a territorios muy amplios, lo que exige mucha capacidad de cálculo. Lo mismo ocurre en la ingeniería hidráulica: el flujo de agua por una tubería es un problema importantísimo, pero simple. También existen modelos de bosque con esta estructura, que simulan la fotosíntesis como si fuera un proceso mecánico. Sin embargo, su desarrollo es exigente y todavía tienen dificultades para reproducir la dinámica de bosques muy gestionados. Y cuando intervienen los humanos, este enfoque deja de ser planteable.</span></p><h4 id='234-nuestra-opción-técnicas-de-superposición-y-de-agrupación'><span>2.3.4 Nuestra opción: técnicas de superposición y de agrupación</span></h4><p><span>El panorama queda así. Los modelos empíricos tienen una robustez estadística muy alta, pero fallan cuando intervienen los humanos. Los modelos basados en procesos son muy buenos para sistemas abióticos y mecanicistas, pero no son planteables cuando hay humanos. Y el conocimiento experto reside en quien conoce el territorio porque lleva mucho tiempo en él. ¿Qué hacer cuando no disponemos de ese conocimiento experto ni de los datos necesarios? Podemos recurrir a un conjunto de modelos empíricos que, por su simplicidad, combinan bien ventajas e inconvenientes: maximizan la capacidad de generar un producto razonablemente válido y reducen sus limitaciones.</span></p><p><span>Distinguiremos dos tipos. Las </span><strong><span>técnicas de superposición</span></strong><span> combinan las variables mediante operaciones sencillas que proyectan el conocimiento experto. Las </span><strong><span>técnicas de agrupación de variables</span></strong><span> clasifican el territorio en grupos de lugares con características similares. El resto del capítulo se centra en las primeras.</span></p><p>&nbsp;</p><h2 id='3-técnicas-de-superposición-y-combinación-de-variables'><span>3. Técnicas de superposición y combinación de variables</span></h2><p><span>El siguiente esquema muestra de manera resumida las distintas fases que hemos de cumplir para aplicar estas técnicas que permiten la superposición de variables y que están muy relacionadas con la teoría de la decisión.</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/esquema_metodo.png" alt="pasos"></p><p>&nbsp;</p><p><span>Aunque los tres primeros pasos de esta metodología ya han sido trabajados parcialmente en sesiones anteriores, dedicaremos un rato a generar de manera colaborativa un modelo conceptual relacionado con nuestro problema inicial. A continuación, describimos en la siguiente sección la transformación de las variables en criterios.</span></p><h3 id='31-construcción-de-un-modelo-conceptual'><span>3.1. Construcción de un modelo conceptual</span></h3><p><span>El primer paso consiste en dividir el problema en variables importantes para nuestro territorio. No hace falta ser experto para hacerlo: basta con ser capaz de simplificar la realidad. El término técnico para esta operación es </span><strong><span>reducir la dimensionalidad</span></strong><span> de la realidad. La realidad es multidimensional, pero podemos abstraernos de ella y definir variables. En una zona quemada, por ejemplo, son variables claras la severidad del incendio, la presencia de manchas donadoras de semillas o la precipitación. En este paso todavía no decimos cómo se combinan ni qué importancia relativa tiene cada una para la regeneración. Solo afirmamos que son importantes.</span></p><p><span>Cada una de esas variables puede representarse cartográficamente. Buena parte de la asignatura se ha dedicado precisamente a eso, a generar mapas a partir de variables. Podemos tener un mapa de precipitación (que en este caso puede obtenerse por interpolación), un mapa de diversidad, un mapa de manchas donadoras de semillas o un mapa de severidad del incendio como el elaborado en sesiones anteriores. Todos ellos describen cómo se proyectan en el territorio las variables ambientales.</span></p><p><span>Al identificar las variables, además, establecemos relaciones entre ellas, o al menos las agrupamos. Por ejemplo, el mapa de precipitación y el de temperatura se parecen más entre sí que cualquiera de ellos y el de distancia a manchas de semillas. Esas relaciones responden, en el fondo, a cómo se relacionan las variables en la realidad, y anticipan que afectarán de manera diferente a la decisión final. Así vamos construyendo un </span><strong><span>modelo conceptual</span></strong><span>: un esquema que define las variables y muestra cómo se relacionan. Este modelo se amplía en los pasos siguientes, con la transformación de las variables en criterios y la integración de esos criterios.</span></p><p>&nbsp;</p><h3 id='32-transformación-de-variable-a-criterio'><span>3.2 Transformación de variable a criterio</span></h3><p><span>A lo largo de la asignatura hemos trabajado en la generación de mapas que muestran la distribución espacial de algunas variables biofísicas relevantes para nuestro caso de estudio: severidad del incendio, diversidad (índice de Shannon), producción primaria, etc. Estas capas expresan la variable en cuestión usando unidades propias de la variable considerada (ej. árboles/hectárea). Además se pueden usar para multitud de situaciones diferentes. Es decir, un mapa de profundidad del suelo, por ejemplo, se puede usar para nuestro caso de estudio y para cualquier otro en el que el suelo sea relevante.</span></p><p><span>Pero cuando aplicamos a la variable un cierto criterio decisional debemos de transformar el mapa que representa la distribución espacial de dicha variable. Es decir, si queremos tener un mapa que muestre la distribución espacial de un criterio concreto, es necesario transformar la variable de la que partimos. Por ejemplo, imaginemos que queremos ubicar en el territorio un área recreativa. Y resulta que la densidad del bosque es determinante para esto: las zonas más densas no son adecuadas porque en ellas no caben las mesas del área recreativa. Así, en este caso, </span><strong><span>al aumentar la densidad del bosque, se reduce la idoneidad para albergar áreas recreativas</span></strong><span>. Sin embargo, en el ejemplo que nos ocupa ocurre lo contrario: </span><strong><span>al aumentar la densidad aumenta la idoneidad</span></strong><span> porque debemos de reducir la competencia intraespecífica en aquellos lugares en los que ésta es más intensa (más densidad). En el proceso de transformación de la </span><em><span>variable</span></em><span> a </span><em><span>criterio</span></em><span>, aplicamos una función de transformación. Esta función cumple dos objetivos:</span></p><ul><li><p><span>Estandariza los valores de todos los mapas para usar un rango de 0 a 1 (o a veces de 0 a 255)</span></p></li><li><p><span>Transforma los valores de la variable (producción primaria, profundidad del suelo, etc.) a valores de idoneidad cualitativos.</span></p></li></ul><p><span>La función de transformación puede tener formas diferentes. En la siguiente figura se muestran algunos ejemplos:</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/estandarizacion.jpg" alt="tipos_funciones"></p><p>&nbsp;</p><p><span>En nuestro caso asumiremos que la relación entre cada variable y su criterio es lineal. Así que tendremos dos situaciones representadas por los dos dibujos que hay a continuación: Función de preferencia (de transferencia o transformación) directa e inversa. </span></p><p>&nbsp;</p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/funcion_pertenencia_lineal.png" alt="pertenencia"></p><p><span>En los dibujos anteriores también puedes ver cómo calcular los parámetros de las funciones. Dado que una recta está definida por dos puntos, es fácil despejar los parámetros de la ecuación de la recta (pendiente y ordenada en el origen) a partir de los valores extremos (que toman valores 0 y 1 en el mapa de idoneidad).</span></p><p><span>Para aplicar la función resultante en cada variable a la capa correspondiente, usamos la calculadora raster. Para ello necesitamos saber los valores máximos y mínimos de cada una de las capas. En la pestaña de propiedades de cada capa de QGIS podemos ver fácilmente los valores máximos y mínimos. Luego, pondremos en la calculadora ráster la ecuación correspondiente. A continuación va un ejemplo:</span></p><ul><li><p><span>Mínimo: 0.008539155125618</span></p></li><li><p><span>Máximo: 6.4734792709351</span></p></li><li><p><span>Por tanto, la ecuación sería así:</span></p></li></ul><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  (<span class="cm-number">1</span><span class="cm-operator">/</span>(<span class="cm-number">6.4734792709351</span><span class="cm-operator">-</span><span class="cm-number">0.008539155125618</span>))<span class="cm-operator">*</span><span class="cm-string">"shannon@1"</span> <span class="cm-operator">-</span> (<span class="cm-number">0.008539155125618</span><span class="cm-operator">/</span>(<span class="cm-number">6.4734792709351</span><span class="cm-operator">-</span><span class="cm-number">0.008539155125618</span>))</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p>&nbsp;</p><blockquote><p><strong><span>Pregunta del aula.</span></strong><span> ¿Tiene esta función algún soporte estadístico?Respuesta.** Ninguno, y no tiene por qué tenerlo. Lo que proyecta es un criterio decisional, no una relación medida. Lo único que importa de verdad es el sentido de la curva: no es lo mismo que a más precipitación haya más aptitud que lo contrario.</span></p></blockquote><p>&nbsp;</p><h3 id='33-métodos-de-integración-de-variables'><span>3.3 Métodos de integración de variables.</span></h3><h4 id='331-evaluación-multicriterio'><span>3.3.1 Evaluación multicriterio</span></h4><p><span>El análisis multicriterio es una técnica muy sencilla que permite conciliar en un mismo mapa criterios diferentes. Es una forma de espacializar criterios decisionales basados en conocimiento experto. Es decir, gracias a esta técnica podemos obtener mapas que recojan los criterios de un centro decisor concreto con relación a un aspecto determinado.  En nuestro ejemplo tenemos varios criterios y se trata de unificarlos en un único mapa que asigne un valor de aptitud global a cada punto afectado por el incendio. Por ejemplo:</span></p><ul><li><p><span>Criterio de intensidad del incendio: a más intensidad más aptitud.</span></p></li><li><p><span>Criterio de profundidad del suelo: a más profundidad más aptitud.</span></p></li><li><p><span>Criterio de distancia a manchas donadoras de semillas: A más distancia menos aptitud.</span></p></li></ul><p><span>Para agregar los criterios empezaremos asignando un peso a cada uno de ellos. La suma de los pesos ha de ser 1. El criterio que tenga más peso contribuirá en mayor medida al mapa final. Procedemos en dos pasos:</span></p><p><span>El proceso de integración se hace fácilmente con la calculadora de mapas de QGIS u operando con las capas raster en el caso de que trabajemos con R o con Python. El resultado final es la suma del producto de cada criterio (capa </span><em><span>apt</span></em><span>) por su peso. Introducimos la siguiente ecuación en la calculadora raster:</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  (<span class="cm-string">"apt_densidad@1"</span><span class="cm-operator">*</span><span class="cm-number">0.6</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_cti@1"</span><span class="cm-operator">*</span><span class="cm-number">0.1</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_distancia@1"</span><span class="cm-operator">*</span><span class="cm-number">0.3</span>)</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> </span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>La siguiente imagen muestra el método con otro ejemplo diferente:</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/pesos_ponderados.png" alt="pesos"></p><p><span>Uno de los problemas del análisis multicriterio es que ocurre una compensación de criterios. Si una variable tiene un valor muy alto en un lugar determinado, puede que el resultado final en ese punto sea alto aunque el valor de un criterio importante en ese punto sea bajo. Esto puede hacer que lugares no adecuados sean etiquetados como sí adecuados. Un ejemplo que ilustra esta situación: imaginemos que queremos montar un equipo de baloncesto. Un buen jugador de baloncesto ha de tener las siguientes características:</span></p><ul><li><p><span>Altura.</span></p></li><li><p><span>Fortaleza en los brazos.</span></p></li><li><p><span>Tobillos resistentes.</span></p></li></ul><p><span>Si le damos distintos pesos a esas variables y con eso &quot;puntuamos&quot; la idoneidad de una lista de personas para entrar en nuestro equipo, puede darse la situación de que una persona tenga alta puntuación final aún teniendo los tobillos débiles. Eso implica tomar una decisión equivocada puesto que estaríamos incluyendo en el equipo a una persona que no rendiría bien. Esta situación denota que hay criterios que no solo tienen más peso que otros, sino que además deben satisfacerse </span><strong><span>necesariamente</span></strong><span> para tomar una decisión acertada. Y esto nos lleva a la segunda técnica de análisis de la decisión:</span></p><h4 id='332-operadores-lógicos'><span>3.3.2 Operadores lógicos</span></h4><p><span>En esta segunda técnica no se asignan pesos a los criterios que combinamos sino que se establecen condiciones que deben cumplir los lugares de nuestra zona de estudio para ser idoneos según el objetivo del proceso decisiona en cuestión. Volviendo al ejemplo del jugador de baloncesto ideal, diríamos algo así: debe de tener los tobillos fuertes </span><strong><span>y</span></strong><span> </span><strong><span>o bien</span></strong><span> ser fuerte </span><strong><span>o bien</span></strong><span> ser alto. De alguna forma estamos diciendo que hay una condición </span><strong><span>necesaria</span></strong><span> para ser buen jugador, pero no suficiente. Necesita tener los tobillos resistentes y luego una de las otras dos condiciones. Esta forma de combinar criterios decisionales recibe el nombre de integración mediante operadores booleanos porque implican el uso de las conjunciones </span><strong><span>o</span></strong><span> e </span><strong><span>y</span></strong><span>. </span></p><p><span>En el ejemplo que nos ocupa, usaremos operadores lógicos para integrar las tres capas. Consideraremos que un lugar es adecuado para satisfaer nuestros objetivos si cumple un criterio específico y una combinación de los otros dos. Es decir, pondremos como criterio fundamental que los lugares adecuados tengan una </span><strong><span>alta severidad</span></strong><span>. Si no se cumple este criterio, nunca se podrá obtener un valor alto al final del proceso de integración de las variables. Los otros dos criterios serán optativos entre sí. Es decir, seleccionaremos como lugares adecuados aquellos que </span><strong><span>o bien están cerca de una mancha de vegetación natural, o bien tienen suelos potencialmente húmedos</span></strong><span>. Es decir, en conjunto aplicaremos los siguientes criterios concatenados: Un lugar es considerado como adecuado si:</span></p><ul><li><p><span>Tiene una alta densidad de pinos </span><strong><span>Y</span></strong><span>:</span></p></li><li><p><span>Está cerca de una mancha de vegetación natural </span><strong><span>O</span></strong><span> tiene suelos potencialmente húmedos. </span></p></li></ul><p><span>Para implementar esta operación en un SIG, usamos dos operadores matemáticos muy sencillos:</span></p><ul><li><p><span>Valor </span><strong><span>máximo</span></strong><span> entre dos capas: es el equivalente al operador </span><strong><span>O</span></strong><span>. Si en un píxel hay valores altos de aptitud en una capa y bajos en otra, el resultado será alto, puesto que estamos eligiendo el máximo de ambos. Si la aptitud es alta en los dos casos, también seleccionaremos un valor alto. Es decir, se trata de un operador poco restrictivo.</span></p></li><li><p><span>Valor </span><strong><span>mínimo</span></strong><span> entre dos capas: es el equivalente al operador </span><strong><span>Y</span></strong><span>. Si en un píxel hay valores altos de aptitud en una capa y bajos en otra, el resultado será bajo, puesto que estamos eligiendo el mínimo de ambos. Solo si la aptitud es alta en los dos casos, seleccionaremos un valor alto. Es decir, se trata de un operador poco restrictivo.</span></p></li></ul><p><span>La siguiente figura muestra el funcionamiento de estos operadores:</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/operadores_booleanos.png" alt="booleanos"></p><p><span>Para aplicar estos operadores a nuestras capas, puedes la calculadora de mapas de QGIS (funciones MIN y MAX). </span></p><p><span>Los operadores anteriores son un poco &quot;rígidos&quot; dado que solo seleccionan los valores extremos (mínimo o máximo). Para suavizar el resultado se pueden usar otros operadores como los mostrados en la siguiente figura:</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/operadores_difusos.png" alt="difusos"></p><p>&nbsp;</p><blockquote><p><strong><span>Pregunta del aula.</span></strong><span> ¿Se podría saber cuál de las dos variables unidas por O es más importante?</span></p><p><strong><span>Respuesta.</span></strong><span> Sí, pero no con los medios de que disponemos aquí. Precisamente por no poder cuantificar su efecto relativo las tratamos como intercambiables.</span></p></blockquote><p>&nbsp;</p><h4 id='333-una-red-de-criterios'><span>3.3.3 Una red de criterios</span></h4><p><span>Los métodos anteriores pueden combinarse en un mismo modelo. Al final, lo que tejemos es una red de conexiones entre variables. Podemos decir, por ejemplo, que nos interesan los lugares donde O llueve mucho O hace poco calor en verano. El resultado de esa combinación es una nueva capa, que podemos llamar aptitud desde el punto de vista del clima. Por otro lado, tenemos la distancia a manchas de semillas. Ambas capas pueden combinarse con pesos, por ejemplo, considerando que la distancia a manchas de semillas pesa tres veces más que la aptitud climática. Así se va tejiendo una red que desemboca en un único mapa con la aptitud total del territorio respecto a todas las variables consideradas.</span></p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/modelo_conceptual_ejemplo.png" alt="ejemplo"></p><p><span>Ese mapa es cuestionable y carece de soporte estadístico. Sin embargo, plasma muy bien el conocimiento experto de quien lo ha elaborado. Y, sobre todo, es discutible en un sentido constructivo. La discusión ya no gira en torno a si el mapa está equivocado, sino a si tal variable debería entrar en tal punto del modelo o si un peso debería cambiar a la luz de cierto estudio. El modelo es modificable y ajustable según el conocimiento experto y la discusión. Genera, en definitiva, un marco de debate que va más allá de la decisión impuesta por un político o por un experto concreto. A juicio del autor, la toma de decisiones públicas mejoraría notablemente si se apoyara en herramientas de este tipo.</span></p><h4 id='334-reclasificación-de-los-resultados-obtenidos'><span>3.3.4 Reclasificación de los resultados obtenidos</span></h4><p><span>Tras aplicar cualquiera de las técnicas anteriores obtendremos un mapa con valores de aptitud que van de 0 a 1. Este mapa puede ser muy útil para comprender mejor el proceso socioecológico en el que estamos trabajando. Pero normalmente cuando se toman decisiones es necesario seleccionar una serie de zonas concretas en las que se va a realizar una actuación determinada. Por eso es útil simplificar el mapa resultante para elegir solo los lugares (=píxeles) que resulten más idoneos para nuestro objetivo. El resto los descartaremos porque no reunen los requisitos que hemos impuesto. Para hacer esta selección aplicaremos una operación muy común en análisis raster: </span><a href='https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#qgisreclassifybytable'><span>reclasificación</span></a><span>. Consiste en reducir la diversidad de valores de un raster asigando nuevos en función de un rango. Por ejemplo, asignaremos el valor de 1 a todos los píxeles que tengan una aptitud igual o mayor de 0.8. Para hacer esto, construimos una tabla de reclasificación.</span></p><p><span>Para reclasificar una capa rastser en QGIS, buscamos el algoritmo &quot;reclassify by table&quot; en el buscador de procesos de QGIS. Añadimos los siguientes parámetros:</span></p><ul><li><p><em><span>raster layer</span></em><span>: </span><em><span>apt</span><span>_</span><span>final.tif</span></em></p></li><li><p><em><span>reclassification table</span></em><span>: Abrimos la tabla y añadimos las siguientes filas:</span></p></li></ul><figure class='table-figure'><table><thead><tr><th style='text-align:right;' ><span>Desde (Mínimo)</span></th><th style='text-align:right;' ><span>hasta (Máximo)</span></th><th style='text-align:right;' ><span>Valor nuevo</span></th></tr></thead><tbody><tr><td style='text-align:right;' ><span>0</span></td><td style='text-align:right;' ><span>0.9</span></td><td style='text-align:right;' ><span>0</span></td></tr><tr><td style='text-align:right;' ><span>0.9</span></td><td style='text-align:right;' ><span>1</span></td><td style='text-align:right;' ><span>1</span></td></tr></tbody></table></figure><ul><li><p><em><span>reclassified raster</span></em><span> (capa de salida): </span><em><span>apt</span><span>_</span><span>final</span><span>_</span><span>re.tif</span></em></p></li></ul><p>&nbsp;</p><h2 id='4-ejemplo-sencillo'><span>4. Ejemplo sencillo</span></h2><p><span>Partimos de una pregunta que no se puede resolver fácilmente con técnicas más &quot;duras&quot; (correlacional o modelización)</span></p><blockquote><p><span>¿Qué variables podemos utilizar para declarar una zona como espacio protegido?</span></p></blockquote><p><span>Responder a esta pregunta desde la lógica correlacional a la que estamos acostumbrados (variable dependiente y variables independientes que se relacionan) es imposible por varios motivos:</span></p><ul><li><p><span>Hay demasiadas variables en la susceptiblidad de un territorio para ser útil desde el punto de vista de la protección de la naturaleza. No podemos contemplarlas todas.</span></p></li><li><p><span>Aunque consiguiéramos fijar algunas variables, no disponemos de la capacidad experimental necesaria para establecer relaciones entre las variables. Tendríamos que plantear un experimento en el que las distintas variables potencialmente explicativas (diversidad, distancia a núcleos urbanos, etc.) se manifestaran de manera similar en dos territorios: uno protegido y otro sin proteger. Esto es imposible.</span></p></li></ul><p><span>Así que para decidir qué lugares son más adecuados para albergar un espacio protegido debemos de buscar otros métodos de generar conocimiento. Estas aproximaciones, más difusas y flexibles que las que conocemos, nos permiten abordar problemas como el que nos ocupa. Podemos englobar estas técnicas bajo la denominación de &quot;álgebra de mapas&quot;. Estos métodos consisten en &quot;unir&quot; las distintas variables implicadas en un proceso o problema concreto usando justificaciones o razonamientos relacionados con el conocimiento experto. Se trata, por tanto, de &quot;proyectar&quot; en un procedimiento matemático el conocimiento que una o varias personas tienen sobre un problema o proceso concreto. Estas técnicas son muy fáciles de implementar, ya que implican operaciones matemáticas sencillas. Su principal desventaja es que son muy dependientes del conocimiento experto. De modo que si este está sesgado o es incorrecto, también lo serán los resultados obtenidos. Para reducir esta fuente de error se suelen aplicar usando colectivos de personas con distintas &quot;versiones&quot; del conocimiento experto. </span></p><p><span>En la sesión anterior se identificaron una serie de variables potencialmente útiles para responder a la pregunta que nos ocupa. Estas variables se identificaron basándose en el criterio experto de los estudiantes y de la profesora Cristina:</span></p><ul><li><p><span>Diversidad. La diversidad biológica es importante para considerar una zona como potencialmente protegible. Se supone que es esa diversidad la que queremos proteger. </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/shannon.tif'><span>Aquí</span></a><span> puedes descargar el mapa de diversidad de Andalucía. </span></p></li><li><p><span>Distancia a zonas urbanas. La distancia entre la zona protegida y los núcleos urbanos también es importante porque esto puede condicionar los posibles impactos al espacio protegido o el uso que se hace de este. </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/dist_zona_urbana.tif'><span>Aquí</span></a><span> puedes descargar el mapa de distancias de cada punto de Andalucía a la zona urbana más cercana. </span></p></li><li><p><span>Distancia a vías de comunicación. Igualmente, lo bien o mal comunicado que esté un espacio protegido condiciona tanto los impactos potenciales de la actividad humana como su posible uso por parte de la sociedad. </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/dist_red_viaria.tif'><span>Aquí</span></a><span> puedes descargar el mapa de distancias de cada punto de Andalucía a la carretera más cercana. </span></p></li><li><p><span>Efecto del cambio climático. Sabemos que el clima está cambiando. Quizás es importante tener en cuenta esta variable para diseñar nuestra red de espacios protegidos. Usaremos una capa que muestra la estimación de la desviación de temperatura media anual (en décimas de grado) para la década de 2090 a 2100. Esta capa se ha obtenido a partir de la </span><a href='https://www.juntadeandalucia.es/medioambiente/portal/acceso-rediam'><span>REDIAM</span></a><span> y puedes descargla </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/temp_futuro.tif'><span>aquí</span></a><span>. </span></p></li></ul><p><span>Ahora debemos de transformar las variables en criterios:</span></p><h4 id='41-mapa-de-diversidad-->-aptitud-con-relación-a-la-biodiversidad'><span>4.1 Mapa de diversidad -&gt; Aptitud con relación a la biodiversidad.</span></h4><p><span>Asumiremos una relación directa entre variable y aptitud. Es decir, a más diversidad mejor para nuestros objetivos (identificar sitios potencialmente protegibles). Sabemos que los valores máximos y mínimos del mapa de diversidad son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)</span></p><ul><li><p><span>Mínimo: 0.008539155125618</span></p></li><li><p><span>Máximo: 6.4734792709351</span></p></li><li><p><span>Por tanto, la ecuación sería así:</span></p></li></ul><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  (<span class="cm-number">1</span><span class="cm-operator">/</span>(<span class="cm-number">6.4734792709351</span><span class="cm-operator">-</span><span class="cm-number">0.072917148470879</span>))<span class="cm-operator">*</span><span class="cm-string">"shannon@1"</span> <span class="cm-operator">-</span> (<span class="cm-number">0.072917148470879</span><span class="cm-operator">/</span>(<span class="cm-number">6.4734792709351</span><span class="cm-operator">-</span><span class="cm-number">0.072917148470879</span>))</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse </span><em><span>apt_shannon.tif</span></em><span>. Si no consigues hacerlo, </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_shannon.tif'><span>aquí</span></a><span> puedes descargarlo. </span></p><h4 id='42-distancia-a-zonas-urbanas-->-aptitud-con-relación-a-la-distancia-a-zonas-urbanas'><span>4.2 Distancia a zonas urbanas -&gt; Aptitud con relación a la distancia a zonas urbanas.</span></h4><p><span>Asumiremos una relación directa entre variable y aptitud. Es decir, a más distancia mejor para nuestros objetivos (identificar sitios potencialmente protegibles). Justificamos esta afirmación diciendo que las zonas urbanas generan impactos importantes en los espacios protegidos y por tanto es mejor que estén lejos de ellas. Sabemos que los valores máximos y mínimos del mapa de distancias a zonas urbanas son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)</span></p><ul><li><p><span>Mínimo: 0</span></p></li><li><p><span>Máximo: 22983.689453125</span></p></li><li><p><span>Por tanto, la ecuación sería así:</span></p></li></ul><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  (<span class="cm-number">1</span><span class="cm-operator">/</span>(<span class="cm-number">22983.689453125</span><span class="cm-operator">-</span><span class="cm-number">0</span>))<span class="cm-operator">*</span><span class="cm-string">"dist_zona_urbana@1"</span> <span class="cm-operator">-</span> (<span class="cm-number">0</span><span class="cm-operator">/</span>(<span class="cm-number">22983.689453125</span><span class="cm-operator">-</span><span class="cm-number">0</span>))</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse </span><em><span>apt_dist_zona_urbana.tif</span></em><span>. Si no consigues hacerlo, </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_dist_zona_urbana.tif'><span>aquí</span></a><span> puedes descargarlo. </span></p><h4 id='43-distancia-a-la-red-viaria-->-aptitud-con-relación-a-la-distancia-a-la-red-viaria'><span>4.3 Distancia a la red viaria -&gt; Aptitud con relación a la distancia a la red viaria.</span></h4><p><span>Asumiremos una relación inversa entre variable y aptitud. Es decir, a más distancia peor para nuestros objetivos (identificar sitios potencialmente protegibles). Justificamos esta afirmación diciendo que los espacios protegidos necesitan gestión y que para ello es importante que estén cerca de carreteras y caminos. Esto es muy cuestionable en realidad, pero lo hacemos así por fines docentes. Sabemos que los valores máximos y mínimos del mapa de distancias a carreteras son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)</span></p><ul><li><p><span>Mínimo: 0</span></p></li><li><p><span>Máximo: 17755.28125</span></p></li><li><p><span>Por tanto, la ecuación sería así:</span></p></li></ul><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> (<span class="cm-number">1</span><span class="cm-operator">/</span>(<span class="cm-number">0</span><span class="cm-operator">-</span><span class="cm-number">17755.28125</span>))<span class="cm-operator">*</span><span class="cm-string">"dist_red_viaria@1"</span> <span class="cm-operator">-</span> (<span class="cm-number">17755.28125</span><span class="cm-operator">/</span>(<span class="cm-number">0</span><span class="cm-operator">-</span><span class="cm-number">17755.28125</span>))</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse </span><em><span>apt_dist_red_viaria.tif</span></em><span>. Si no consigues hacerlo, </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_dist_red_viaria.tif'><span>aquí</span></a><span> puedes descargarlo. </span></p><p>&nbsp;</p><h4 id='44-aumento-previsto-de-temperatura-->-aptitud-con-relación-al-impacto-del-cambio-climático'><span>4.4 Aumento previsto de temperatura -&gt; Aptitud con relación al impacto del cambio climático</span></h4><p><span>Asumiremos una relación inversa entre variable y aptitud. Es decir, a más aumento de temperatura respecto a la media de la serie histórica, menos aptitud para nuestro objetivo. Justificamos esta decisión porque nos interesa que los espacios protegidos estén en lugares poco afectados por el cambio climático.  Sabemos que los valores máximos y mínimos del mapa de distancias a carreteras son (podemos verlos fácilmente en las propiedades de la capa, en QGIS)</span></p><ul><li><p><span>Mínimo: 1.6337893009186</span></p></li><li><p><span>Máximo: 17755.28125</span></p></li><li><p><span>Por tanto, la ecuación sería así:</span></p></li></ul><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> (<span class="cm-number">1</span><span class="cm-operator">/</span>(<span class="cm-number">1.7122367620468</span><span class="cm-operator">-</span><span class="cm-number">4.7942304611206</span>))<span class="cm-operator">*</span><span class="cm-string">"temp_futuro@1"</span> <span class="cm-operator">-</span> (<span class="cm-number">4.7942304611206</span><span class="cm-operator">/</span>(<span class="cm-number">1.7122367620468</span><span class="cm-operator">-</span><span class="cm-number">4.7942304611206</span>))</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>Para aplicar esta función lineal basta con poner el código anterior en la calculadora raster de QGIS. El resultado debe de llamarse </span><em><span>apt_temp_futuro.tif</span></em><span>. Si no consigues hacerlo, </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_temp_futuro.tif'><span>aquí</span></a><span> puedes descargarlo. </span></p><p><span>Una vez que tenemos todos los criterios espacializados, podemos aplicar dos métodos para integrar las variables: evaluación multicriterio y operadores booleanos:</span></p><h4 id='45-evaluación-multicriterio'><span>4.5 Evaluación multicriterio</span></h4><p><span>El proceso de integración se hace fácilmente con la calculadora de mapas de QGIS u operando con las capas raster en el caso de que trabajemos con R o con Python. El resultado final es la suma del producto de cada criterio (capa </span><em><span>apt</span></em><span>) por su peso. El valor relativo de cada peso nos da una idea del escenario decisional en el que nos encontramos. Por ejemplo, la siguiente combinación de pesos da mucha importancia a la diversidad y al escenario de cambio climático. Llamaremos al resultado de esta operación </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/escenario_1.tif'><em><span>escenario_1.tif</span></em></a></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">(<span class="cm-string">"apt_shannon@1"</span> <span class="cm-operator">*</span> <span class="cm-number">0.4</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_temp_futuro@1"</span><span class="cm-operator">*</span><span class="cm-number">0.4</span>)<span class="cm-operator">+</span> ( <span class="cm-string">"apt_dist_red_viaria@1"</span><span class="cm-operator">*</span><span class="cm-number">0.1</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_dist_zona_urbana@1"</span><span class="cm-operator">*</span><span class="cm-number">0.1</span>)</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> </span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 69px;"></div><div class="CodeMirror-gutters" style="display: none; height: 69px;"></div></div></div></pre><p><span>También podemos crear otro escenario quitando importancia al efecto del cambio climático. Llamaremos </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/escenario_2.tif'><em><span>escenario_2.tif</span></em></a><span> a este resultado:</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python  "><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python  "><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">(<span class="cm-string">"apt_shannon@1"</span> <span class="cm-operator">*</span> <span class="cm-number">0.5</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_temp_futuro@1"</span><span class="cm-operator">*</span><span class="cm-number">0.1</span>)<span class="cm-operator">+</span> ( <span class="cm-string">"apt_dist_red_viaria@1"</span><span class="cm-operator">*</span><span class="cm-number">0.2</span>)<span class="cm-operator">+</span>(<span class="cm-string">"apt_dist_zona_urbana@1"</span><span class="cm-operator">*</span><span class="cm-number">0.2</span>)</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> </span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 69px;"></div><div class="CodeMirror-gutters" style="display: none; height: 69px;"></div></div></div></pre><p><span>Uno de los problemas del análisis multicriterio es que ocurre una compensación de criterios. Si una variable tiene un valor muy alto en un lugar determinado, puede que el resultado final en ese punto sea alto aunque el valor de un criterio importante en ese punto sea bajo. Esto puede hacer que lugares no adecuados sean etiquetados como sí adecuados. Un ejemplo que ilustra esta situación: imaginemos que queremos montar un equipo de baloncesto. Un buen jugador de baloncesto ha de tener las siguientes características:</span></p><ul><li><p><span>Altura.</span></p></li><li><p><span>Fortaleza en los brazos.</span></p></li><li><p><span>Tobillos resistentes.</span></p></li></ul><p><span>Si le damos distintos pesos a esas variables y con eso &quot;puntuamos&quot; la idoneidad de una lista de personas para entrar en nuestro equipo, puede darse la situación de que una persona tenga alta puntuación final aún teniendo los tobillos débiles. Eso implica tomar una decisión equivocada puesto que estaríamos incluyendo en el equipo a una persona que no rendiría bien. Esta situación denota que hay criterios que no solo tienen más peso que otros, sino que además deben satisfacerse </span><strong><span>necesariamente</span></strong><span> para tomar una decisión acertada. Y esto nos lleva a la segunda técnica de análisis de la decisión:</span></p><h4 id='46-operadores-lógicos-o-booleanos'><span>4.6 Operadores lógicos (o booleanos)</span></h4><p><span>Para aplicar estos operadores a nuestras capas, usamos la calculadora de mapas de QGIS en tres pasos anidados:</span></p><p><span>Primero combinamos con el operador </span><strong><span>o</span></strong><span> la aptitud con relación a la diversidad y la vulnerabilidad al cambio climático:</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="py"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="py"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">MAX</span> ( <span class="cm-string">"apt_shannon@1"</span>,<span class="cm-string">"apt_temp_futuro@1"</span>)</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Al resultado le llamamos </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_shannon_o_apt_temp_futuro.tif'><em><span>apt_shannon_o_apt_temp_futuro.tif</span></em></a></p><p><span>Luego combinamos con el operador </span><strong><span>o</span></strong><span> la aptitud con relación a la distancia a núcleos urbanos y a vías de comunicación:</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="py"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="py"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">MAX</span> (<span class="cm-string">"apt_dist_red_viaria@1"</span>,<span class="cm-string">"apt_dist_zona_urbana@1"</span>)</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Al resultado le llamamos </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/apt_dist_vias_o_apt_dist_nucleos.tif'><em><span>apt_dist_vias_o_apt_dist_nucleos.tif</span></em></a></p><p><span>Por último, combinamos los dos resultados parciales obtenidos anteriormente con el operador </span><strong><span>y</span></strong><span>:</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="py"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="py"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.5px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">MIN</span>(<span class="cm-string">"apt_dist_vias_o_apt_dist_nucleos@1"</span>,<span class="cm-string">"apt_shannon_o_apt_temp_futuro@1"</span>)</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Al resultado le llamamos </span><em><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/geoinfo/escenario_3.tif'><span>escenario_3.tif</span></a></em></p><p>&nbsp;</p><p><span>La siguiente figura resume el modelo conceptual de los escenarios descritos. Se muestran los criterios y las formas propuestas para combinarlos. Es posible usar en el mismo modelo pesos y operadores booleanos.</span></p><p>&nbsp;</p><p><img src="https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/modelo_conceptual_ejemplo.png" alt="ejemplo"></p><p>&nbsp;</p><h2 id='5-lecturas-complementarias'><span>5. Lecturas complementarias</span></h2><p><span>Además de lo visto anteriormente, os paso la siguiente información que puede resultar de utilidad:</span></p><ul><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/modelos_ecologicos.pdf'><span>Artículo</span></a><span> que describe distintos tipos de modelos ecológicos. Incide en alguno de los conceptos descritos en la sesión final de nuestra asignatura. </span></p></li><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/herramientas_apoyo_decisiones.pdf'><span>Resumen</span></a><span> de mi tesis (año 2003, no os riais de los esquemas, por favor. En esa época no existía R ni siquiera QGIS). En el texto se describen los conceptos generales sobre integración de información ambiental usando técnicas de operadores booleanos. He recortado solo la parte interesante. Eso hace que el texto no sea muy fluido porque faltan secciones.</span></p></li><li><p><span>Varios textos sobre análisis multicriterio:</span></p><ul><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/multicriterio_seleccion_zonas_plantas_electricas.pdf'><span>Artículo</span></a><span> sobre el uso del análisis multicriterio para localizar plantas de producción fotovoltaica. </span></p></li><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/MCE_review.pdf'><span>Interesante</span></a><span> revisión del uso de las técnicas multicriterio en cuestiones de conservación de la naturaleza. Muy recomendable este trabajo.</span></p></li><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/ecological_corridors_multicriteria.pdf'><span>Artículo</span></a><span> que describe cómo la conectividad ecológica del paisaje usando evaluación multicriterio.</span></p></li><li><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/raw/2026_2027/biblio/Memoria_Apicola_2004.pdf'><span>Informe</span></a><span> de la REDIAM que describe cómo se hizo el mapa de aprovechamientos apícolas de Andalucía usando la técnica de la evaluación multicriterio. </span></p></li></ul></li><li><p><a href='https://geodacenter.github.io/workbook/9a_spatial1/lab9a.html'><span>Manual</span></a><span> interesante sobre el uso de la clasificación espacialmente explícita.</span></p></li></ul><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><hr /><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/archive/refs/tags/2026_2027.zip'><span>Aquí</span></a><span> puedes descargar un archivo .zip que contiene este guión en formato html y todo el material que incluye.</span></p><hr /><p><span>Haz click </span><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/releases'><span>aquí</span></a><span> para ver cómo ha cambiado este guión en los distintos cursos académicos.</span></p><hr /><p><a href='https://github.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/blob/2026_2027/notas_imparticion_TP_integracion_final_SIG_II_geoforest.md'><span>Aquí</span></a><span> puedes ver las notas que tomó el profesor una vez que se impartió la clase.</span></p><hr /> <p xmlns:cc="http://creativecommons.org/ns#" >El contenido de este repositorio se puede utilizar bajo la siguiente licencia:  <a  href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1"  target="_blank" rel="license noopener noreferrer"  style="display:inline-block;">CC BY-NC-SA 4.0<img  style="height:22px!important;margin-left:3px;vertical-align:text-bottom;"   src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"  alt=""><img  style="height:22px!important;margin-left:3px;vertical-align:text-bottom;"   src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"  alt=""><img  style="height:22px!important;margin-left:3px;vertical-align:text-bottom;"   src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"  alt=""><img  style="height:22px!important;margin-left:3px;vertical-align:text-bottom;"   src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"  alt=""></a></p> <p>Esta licencia no aplica a enlaces a artículos, libros o imágenes no originales. Estos productos tienen su licencia correspondiente.</p><p>&nbsp;</p></div></div>
+</body>
+</html>

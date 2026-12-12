@@ -7,7 +7,7 @@
 > + **_Duración_**: 1 hora de impartición aunque en el guión hay material para más tiempo.
 
 
-![portada](https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/head/main/imagenes/portada.jpeg)
+![portada](https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/2026_2027/imagenes/portada.jpeg)
 
 [TOC]
 
