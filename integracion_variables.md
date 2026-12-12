@@ -6,6 +6,9 @@
 > + **_Autor_**: Curro Bonet-García (fjbonet@uco.es)
 > + **_Duración_**: 1 hora de impartición aunque en el guión hay material para más tiempo.
 
+
+![portada](https://raw.githubusercontent.com/aprendiendo-cosas/TP_integracion_final_SIG_II_geoforest/head/main/imagenes/portada.jpeg)
+
 [TOC]
 
 ## 1. Objetivos
